@@ -5,7 +5,9 @@
  * 选择器写成 html:root，优先级高于 shittori.css 里的 :root 浅色值。
  * 色名参考 nipponcolors.com，各值为适配深色背景调整过的近似色。
  */
-html:root {
+/* Typora 切换到打印媒体前就会读取页眉页脚配色，导出窗口不套用深色。
+ * :where 保持原优先级，也让不支持 :has 的内核忽略这个例外。 */
+html:root:not(:where(:has(> body.typora-print))) {
   --s-scheme: dark;
   --s-smoothing: antialiased;
   --s-body-weight: 400;

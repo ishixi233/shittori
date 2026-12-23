@@ -5,7 +5,7 @@
  * しっとり：润泽、沉静、不张扬。
  * 暖白纸色、暖黑墨色，全篇只用一种强调色；层级靠字号、字重与留白。
  * 浅色：松葉 MATSUBA 绿。深色：藍 AI 色调，跟随系统外观自动切换。
- * Shittori Night 强制使用同一套深色；导出 PDF 始终使用浅色、白底。
+ * Shittori Night 强制使用同一套深色；导出 PDF 始终使用浅色纸色。
  * 深色配色单独放在 shittori/dark.css，两个主题共用，只需改一处。
  * 色名参考 nipponcolors.com；深色各值为适配背景调整过的近似色。
  * 字体均调用本机已安装版本：思源宋体 VF、Source Serif 4、霞鹜文楷、楷体-简、
@@ -924,19 +924,23 @@ footer.ty-footer {
 }
 
 /* ============================================================
-   导出 PDF / 打印：白底，版心由纸张边距决定
+   导出 PDF / 打印：版心由纸张边距决定
    ============================================================ */
 
 @media print {
   :root {
-    --s-paper: #ffffff;
     --s-k: 0.8; /* 18px × 0.8 = 14.4px ≈ 11pt */
+  }
+
+  /* Typora 单独渲染页眉页脚，正文沿用同一纸色；普通打印仍用白底。 */
+  :root:not(:where(:has(> body.typora-print))) {
+    --s-paper: #ffffff;
   }
 
   html,
   body,
   #write {
-    background: #ffffff !important;
+    background: var(--s-paper) !important;
   }
 
   #write {
